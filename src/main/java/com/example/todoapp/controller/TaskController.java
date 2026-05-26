@@ -3,7 +3,9 @@ package com.example.todoapp.controller;
 
 import com.example.todoapp.model.Task;
 import com.example.todoapp.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.*;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,8 +37,9 @@ public class TaskController {
     }
 
     @PostMapping("/")
-    public ResponseEntity<Task> createTask(@RequestBody Task task) {
-        return ResponseEntity.ok(taskService.createNewTask(task));
+    public ResponseEntity<Object> createTask(@Valid @RequestBody Task task) {
+        Task createdTask = taskService.createNewTask(task);
+        return new ResponseEntity<>(task, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
@@ -46,9 +49,9 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Boolean> deleteCustomerbyId(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteCustomerbyId(@PathVariable Long id) {
         taskService.deleteTask(id);
-        return ResponseEntity.ok(true);
+        return ResponseEntity.noContent().build();
     }
 
 }
